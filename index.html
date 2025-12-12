@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio TCC | Espiga de Ouro</title>
+    <style>
+        /* Variáveis CSS para Cores - Verde e Amarelo */
+        :root {
+            --green-dark: #38761D; /* Verde Escuro (Fundo do Cabeçalho) */
+            --yellow-light: #FFEA00; /* Amarelo Claro (Fundo principal) */
+            --green-medium: #6AA84F; /* Verde Médio (Botões e Destaques) */
+            --text-color-dark: #333; /* Cor de texto padrão */
+            --white: #ffffff;
+        }
+
+        /* AJUSTE ESSENCIAL PARA RESPONSIVIDADE (Box Model) */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* Reset e Tipografia */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--yellow-light); /* Fundo Amarelo */
+            color: var(--text-color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 15px;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--yellow-light); 
+            padding: 50px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* NOVO ESTILO: Logo no Cabeçalho */
+        .header-logo {
+            display: block; 
+            margin: 0 auto 15px auto; /* Centraliza (alinhado para mobile) */
+            height: 90px; /* Tamanho "pouco menor" para PC */
+            width: auto;
+            max-width: 90%; 
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            color: var(--green-dark); /* Título em Verde Escuro */
+            text-transform: uppercase;
+        }
+        
+        header p {
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #000000; /* Cor preta */
+            opacity: 1; 
+            font-weight: bold;
+        }
+
+        /* Seções */
+        section {
+            padding: 60px 0;
+        }
+        section:nth-child(even) {
+            background-color: var(--white);
+        }
+        section h2 {
+            text-align: center;
+            font-size: 2.2em;
+            color: var(--green-dark);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        section h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: var(--green-medium);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cards de Detalhes - Responsivo nativamente com grid */
+        .content-grid {
+            /* Garante que os cards se ajustem e quebrem em colunas */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .detail-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--green-medium);
+            /* AJUSTE: Altura mínima para melhor visualização em telas pequenas */
+            min-height: 200px; 
+        }
+        .detail-card h3 {
+            color: var(--green-dark);
+            border-bottom: 2px solid var(--yellow-light);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul li {
+            margin-bottom: 10px;
+            padding-left: 1.5em;
+            position: relative;
+        }
+        ul li::before {
+            content: '🌽'; 
+            position: absolute;
+            left: 0;
+            font-size: 1.1em;
+        }
+
+        /* Carrossel */
+        .carousel-container {
+            width: 90%; /* Aumentado para melhor visualização em PC */
+            max-width: 900px;
+            margin: 0 auto 50px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-slide img {
+            width: 100%;
+            flex-shrink: 0;
+            display: block;
+            height: auto;
+        }
+
+        /* Equipe (Time) - Alunos - Flexbox para responsividade */
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .member-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            /* AJUSTE: Flexibilidade para o cartão se ajustar */
+            flex: 1 1 250px; /* Cresce, encolhe e tem base de 250px */
+            max-width: 350px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--green-medium);
+        }
+        .member-card h3 {
+            color: var(--green-dark);
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .member-card p {
+            font-style: italic;
+            color: var(--text-color-dark);
+            margin-bottom: 15px;
+        }
+        .contact-link {
+            display: block;
+            background-color: var(--green-medium);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        .contact-link:hover {
+            background-color: var(--green-dark);
+        }
+
+        /* PDF Button Section */
+        .pdf-section {
+            text-align: center;
+            padding: 50px 0;
+            background-color: var(--green-dark);
+        }
+        .pdf-section h2 {
+             color: var(--yellow-light);
+        }
+        .pdf-section h2::after {
+            background-color: var(--yellow-light);
+        }
+        .pdf-button {
+            background-color: var(--yellow-light);
+            color: var(--green-dark);
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            /* Garante que o botão se ajuste em telas muito pequenas */
+            max-width: 100%;
+            white-space: normal;
+        }
+        .pdf-button:hover {
+            background-color: #ffd100;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--green-dark);
+            color: var(--yellow-light);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        /* Media Queries (Otimizações para Mobile) */
+        @media (max-width: 768px) {
+             /* Aumenta o logo para melhor visibilidade no mobile e centraliza */
+            .header-logo {
+                height: 120px;
+                margin-bottom: 10px;
+            }
+            header {
+                padding: 40px 0;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+            header p {
+                font-size: 1em;
+            }
+            .carousel-container {
+                width: 95%;
+            }
+            /* Garante que os cards na seção "Detalhes" se empilhem mais facilmente */
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 0;
+            }
+            header h1 {
+                font-size: 1.5em;
+            }
+            .detail-card, .member-card {
+                /* Força o card a ocupar 100% da largura em telas muito pequenas */
+                flex: 1 1 100%; 
+                max-width: 100%;
+            }
+            .pdf-button {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>SISTEMA DE VITRINE DE PRODUTOS A BASE DE MILHO ESPIGA DE OURO</h1>
+            <p>Trabalho de Conclusão de Curso (TCC) | Etec Waldyr Duron Júnior, 2025</p>
+        </div>
+    </header>
+
+    <section id="apresentacao">
+        <div class="container">
+            <h2>Protótipo do Sistema em Ação</h2>
+            
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carousel-slide">
+                    <img src="login.png" alt="Tela Inicial do Sistema">
+                    <img src="cliente.png" alt="Vitrine de Produtos">
+                    <img src="adm.png" alt="Tela de Login do Administrador">
+                </div>
+            </div>
+            
+            <h2>Resumo e Detalhes Técnicos</h2>
+            <img src="logo.png" alt="Logo Espiga de Ouro" class="header-logo">
+            <br>
+            <div class="content-grid">
+                <div class="detail-card">
+                    <h3>Objetivo Central</h3>
+                    <p>Desenvolver uma plataforma online de vitrine de produtos para a microempresa "Espiga de Ouro", focada na expansão do mercado de produtos derivados do milho e na modernização do processo de vendas.</p>
+                </div>
+                <div class="detail-card">
+                    <h3>Stack Tecnológica</h3>
+                    <ul>
+                        <li>Back-end: PHP (Linguagem principal)</li>
+                        <li>Banco de Dados: MySQL</li>
+                        <li>Front-end: HTML, CSS, JavaScript (com framework Bootstrap)</li>
+                        <li>Segurança: Criptografia personalizada de senhas.</li>
+                    </ul>
+                </div>
+                <div class="detail-card">
+                    <h3>Funcionalidades de Gestão</h3>
+                    <ul>
+                        <li>Gestão completa de Produtos (CRUD).</li>
+                        <li>Gestão de Categorias (Doce, Salgado, etc.).</li>
+                        <li>Controle e cadastro de outros Administradores.</li>
+                        <li>Integração com WhatsApp e Instagram.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="alunos">
+        <div class="container">
+            <h2>Alunas Desenvolvedoras</h2>
+            <div class="team-grid">
+                
+                <div class="member-card">
+                    <h3>Isabella Gomes Garcia</h3>
+                    <p>Desenvolvedora & Design</p>
+                    <a href="mailto:isabella.garcia15@etec.sp.gov.br" class="contact-link">Email</a>
+                </div>
+                <div class="member-card">
+                    <h3>Maria Júlia Pilegi</h3>
+                    <p>Desenvolvedora & Design</p>
+                    <a href="mailto:maria.pilegi@etec.sp.gov.br" class="contact-link">Email</a>
+                </div>
+                <div class="member-card">
+                    <h3>Natália Vitória G. de Souza</h3>
+                    <p>Desenvolvedora & Design</p>
+                    <a href="mailto:natalia.souza280@etec.sp.gov.br" class="contact-link">Email</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="pdf-section">
+        <div class="container">
+             <h2>Documentação Completa do TCC</h2>
+             <p style="color: #eee; margin-bottom: 40px; font-size: 1.1em;">Acesse o arquivo PDF completo, que contém Diagrama de Entidade-Relacionamento (DER), Dicionário de Dados, Diagrama de Caso de Uso e o Plano de Teste.</p>
+            
+            <a href="Espiga de Ouro (1).pdf" target="_blank" class="pdf-button">
+                Ver PDF da Documentação
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 | TCC - Espiga de Ouro | Desenvolvido por Isabella, Maria Júlia e Natália.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const slide = document.getElementById('carousel-slide');
+            const images = slide.querySelectorAll('img');
+            let currentIndex = 0;
+            
+            function nextSlide() {
+                currentIndex++;
+                if (currentIndex >= images.length) {
+                    currentIndex = 0;
+                }
+                const offset = -currentIndex * 100;
+                slide.style.transform = `translateX(${offset}%)`;
+            }
+
+            // Inicia o carrossel automático a cada 4 segundos
+            setInterval(nextSlide, 4000); 
+        });
+    </script>
+
+</body>
+</html>
